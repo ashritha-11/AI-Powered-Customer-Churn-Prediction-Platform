@@ -1,4 +1,3 @@
-
 import streamlit as st
 import numpy as np
 import tensorflow as tf
@@ -8,11 +7,16 @@ st.set_page_config(page_title="Customer Churn Predictor", layout="centered")
 
 st.title("📊 AI Customer Churn Prediction Platform")
 
-# Load trained model and artifacts
-model = tf.keras.models.load_model("model/churn_model.h5")
-scaler = joblib.load("model/scaler.pkl")
-features = joblib.load("model/features.pkl")
+# -----------------------------
+# LOAD FILES (DIRECT ROOT PATH)
+# -----------------------------
+model = tf.keras.models.load_model("churn_model.h5")
+scaler = joblib.load("scaler.pkl")
+features = joblib.load("features.pkl")
 
+# -----------------------------
+# UI
+# -----------------------------
 st.subheader("Enter Customer Details")
 
 inputs = []
@@ -21,6 +25,9 @@ for feature in features:
     val = st.number_input(feature, value=0.0)
     inputs.append(val)
 
+# -----------------------------
+# PREDICTION
+# -----------------------------
 if st.button("Predict Churn"):
     input_array = np.array(inputs).reshape(1, -1)
     input_scaled = scaler.transform(input_array)
